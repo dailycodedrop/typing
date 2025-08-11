@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Typing Effect</title>
+<style>
+  body{
+    margin:0; height:100vh; display:grid; place-items:center;
+    background:#111; color:#fff; font-family:monospace;
+  }
+  h1{
+    display:inline-block;                /* keep caret snug to text */
+    border-right:2px solid #fff;         /* caret */
+    padding-right:6px;
+    white-space:nowrap;
+    /* IMPORTANT: no width:0 here */
+    overflow:visible;                    /* let text show */
+    animation:blink .7s steps(1,end) infinite;
+  }
+  @keyframes blink { 50% { border-color: transparent; } }
+</style>
+</head>
+<body>
+
+<h1 id="typing"></h1>
+
+<script>
+  const text = "Welcome to My Website!";
+  const el = document.getElementById("typing");
+  let i = 0, speed = 100;
+
+  function type() {
+    if (i < text.length) {
+      el.textContent += text.charAt(i++);
+      setTimeout(type, speed);
+    }
+  }
+  window.addEventListener("load", type);
+</script>
+
+</body>
+</html>
